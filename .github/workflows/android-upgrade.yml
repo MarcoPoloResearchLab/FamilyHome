@@ -1,4 +1,5 @@
-name: CI
+# Runs the Android upgrade and persistence test on an emulator for every pull request and every push to master.
+name: Android upgrade
 
 on:
   push:
@@ -9,31 +10,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: android-upgrade-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-and-contracts:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version-file: service/go.mod
-          cache-dependency-path: service/go.sum
-      - uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6.0.0
-        with:
-          distribution: temurin
-          java-version: "17"
-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
-        with:
-          packages: platform-tools
-      - name: Install Android build dependencies
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;36.1.0"
-      - name: Run repository CI
-        run: make ci
-
   android-upgrade:
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -24,7 +24,12 @@ make ci
 ```
 
 `make ci` runs the Go tests, service build, and Android APK contract test.
+`make test` runs the Go tests and the Android APK contract test.
 The APK contract test supplies development configuration.
+
+GitHub Actions runs `make test` for every pull request and every push to `master`.
+The [unit test workflow](../.github/workflows/unit-tests.yml) does not replace the final `make ci` gate.
+The [Android upgrade workflow](../.github/workflows/android-upgrade.yml) runs `make test-android-upgrade` on an emulator for the same events.
 
 For upgrade acceptance, select a dedicated emulator:
 
