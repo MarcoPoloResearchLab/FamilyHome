@@ -47,16 +47,15 @@ After validation, core mobile state and UI code must use domain values, not raw 
 - Do not use inline conditionals that mix iOS, Android, and shared business logic in screens.
 - Name platform differences in tests and documentation when behavior legitimately diverges.
 - Keep permissions, entitlements, associated domains, URL schemes, intent filters, and store identifiers aligned with checked-in config.
-- Do not assume simulator behavior proves device, store, OAuth, notification, or production callback behavior.
+- Accept simulators, emulators, and automated browsers for device validation. Report store, OAuth, notification, and production callback evidence separately.
 
 ## Build And Store Publication
 
-- Build each iOS and Android store artifact on an operator-controlled build host.
-- Use the native platform toolchain to create a signed `.ipa` or `.aab` artifact.
-- Seal the artifact identity before publication.
-- Publish the sealed artifact directly to App Store Connect or Google Play.
+- For iOS release builds, use the native iOS contract in `.mprlab/AGENTS.APPLE.md`.
+- Build each Android store artifact with the native toolchain on an operator-controlled build host.
+- Seal each Android artifact before publication to Google Play.
 - Keep release and publication commands in repository Make targets or package scripts.
-- Release, publication, and deployment must consume prebuilt mobile store artifacts.
+- Publish only the sealed IPA to App Store Connect.
 
 ## UI And UX
 
@@ -68,15 +67,13 @@ After validation, core mobile state and UI code must use domain values, not raw 
 
 ## Testing And Validation
 
-- For a behavior change, start with an integration test through the real mobile entry point or app-flow harness.
-- Use dependency injection for integration scenarios that are difficult to reproduce.
-- Keep the product logic under test real.
-- Prefer tests through mobile entrypoints, mobile backend clients, config validators, and app-flow harnesses.
+- Apply the test pyramid in `.mprlab/POLICY.md`.
+- Select a one-off integration check through the relevant mobile entry point, backend client, or app-flow harness when the task needs platform or component evidence.
 - Use `.mprlab/POLICY.md` for validation.
 - During the change, run the smallest mobile target that validates the changed contract.
-- Validate auth, deep links, purchases, secure storage, notification permissions, and API contract parsing at their boundaries.
+- Select boundary evidence for auth, deep links, purchases, secure storage, notification permissions, or API contract parsing when the changed behavior depends on the real platform or protocol.
 - When touching iOS or Android generated/native projects, run the platform-specific prepare/build command documented by the repo.
-- Do not claim production mobile readiness from web-only, simulator-only, or unit-only evidence.
+- Use simulator, emulator, or automated-browser results as sufficient device acceptance. Report production operations separately from code and device validation.
 
 ## Review Checklist
 
@@ -86,5 +83,5 @@ After validation, core mobile state and UI code must use domain values, not raw 
 - [ ] Platform-specific code is isolated in named adapters.
 - [ ] iOS and Android differences are explicit and tested or documented.
 - [ ] Native/generated files were changed only through documented ownership paths.
-- [ ] Store publication consumes signed prebuilt mobile store artifacts.
+- [ ] Store publication uses the accepted platform build.
 - [ ] Repo-native mobile validation passed or blockers are documented.
