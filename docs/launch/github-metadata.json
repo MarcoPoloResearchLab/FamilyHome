@@ -1,15 +1,17 @@
 {
   "status": "draft-not-applied",
   "repository": "MarcoPoloResearchLab/FamilyHome",
-  "description": "A family home screen for Meta Portal: drawing, piano, guitar, timers, and child profiles.",
+  "description": "Turn a first-generation Meta Portal into a sketchbook, piano, guitar and photo booth for kids. Build from source.",
   "topics": [
     "meta-portal",
     "facebook-portal",
     "android",
-    "launcher",
-    "family",
+    "android-launcher",
     "drawing",
-    "music"
+    "piano",
+    "guitar",
+    "photo-booth"
   ],
+  "socialPreview": "screenshots/home.png",
   "publicationGate": "P002 acceptance and explicit announcement approval"
 }

@@ -1,105 +1,45 @@
 # FamilyHome
 
-**A new home for your Meta Portal.**
+**Turn a first-generation Meta Portal into a sketchbook, a piano, a guitar and a photo booth for kids.**
 
-FamilyHome turns a first-generation Meta Portal into a family activity station.
-Children can draw, play piano and guitar, use timers, and open games from one home screen.
-Each child has a profile with separate drawings and settings.
-The weather widget shows the forecast and suggests clothes for the day.
+FamilyHome is an Android home screen for a shared family touchscreen. Each child can pick up a drawing where they left off, play a few chords or make a four-picture photo strip. These activities run on the device.
 
-[Setup guide](docs/INSTALL.md) · [Screenshots](screenshots/README.md) · [Development](docs/DEVELOPMENT.md) · [Family authentication plan](docs/MULTI-FAMILY.md)
+[See all screenshots](screenshots/README.md) · [Build and install](docs/INSTALL.md) · [Contribute](#contribute) · [MIT license](LICENSE)
 
-![FamilyHome home screen with a sample profile, timer choices, weather, and clothing suggestions](screenshots/home.png)
+![FamilyHome with Sam's timers, example weather and five illustrated activity buttons](screenshots/home.png)
 
-*Development preview: version 0.13.0, 1280 × 800 Android emulator, with sample data, including an example weather report. See the [capture details](screenshots/README.md).*
+**Developer preview** · First-generation touchscreen Meta Portal · Android 9 · 1280 × 800 landscape
 
-## Music: piano and guitar
+You’ll need to build and sign the app, supply service settings and install it through Android Debug Bridge (ADB). There’s no ready-to-install APK or public hosted service. The screenshots show an Android emulator with sample data.
 
-![Music screen with separate Piano and Guitar activities](screenshots/music.png)
+## What kids can do
 
-| Piano | Guitar |
+| Draw | Make music |
 | --- | --- |
-| ![Two octaves of piano keys with note labels](screenshots/piano.png) | ![Guitar strings and fret positions for the C chord](screenshots/guitar.png) |
-| Play notes and chords with multiple fingers. | Touch the frets, choose a chord, and strum six strings. |
+| ![Drawing a house with a rainbow and flowers](screenshots/drawing.png) | ![Choosing between piano and guitar](screenshots/music.png) |
+| Choose a brush and color. Each child has a separate drawing collection. | Play two octaves on the [piano](screenshots/piano.png) or choose a chord and swipe across six [guitar strings](screenshots/guitar.png). |
+| **Take pictures** | **Take turns** |
+| ![Photo Booth with four photos selected and a virtual camera scene](screenshots/photo-booth.png) | ![Sam and Alex in the profile selector](screenshots/profiles.png) |
+| Choose a frame or filter, then pose for the countdown. Photo Booth saves pictures in a local album for each child. | Switch profiles to find your own pictures and timers. Start a reading or toothbrushing timer or choose a duration. |
 
-Both instruments generate sound on the device and work without a service connection.
+The [game library](screenshots/games.png) opens Kart, Blocks, Tiles and Match. Install each game separately. See the [game guide](android/GAMES.md) for builds and licenses.
 
-## Games: puzzles, patterns, and matching pairs
+## How it works
 
-![The game library with Kart, Blocks, Tiles, and Match](screenshots/games.png)
+- **On the Portal** — Profiles, timers, drawings, instruments and Photo Booth work offline. Profile selection and Settings are open to anyone using the Portal.
+- **With the Go service** — Add a calendar feed, get weather and clothing suggestions, ask questions by voice or text, or share a drawing. Anyone with a drawing link can view the image.
+- **During setup** — The build embeds a service address and an installation credential even if you only use offline activities. The service shares one credential across an installation and cannot separate households. Keep builds with live credentials private. [Multi-family support](docs/MULTI-FAMILY.md) is a proposal.
 
-| Tiles | Blocks |
-| --- | --- |
-| ![A colorful triangular tile puzzle in Tessel](screenshots/tiles.png) | ![Falling shapes in Block Drop](screenshots/blocks.png) |
-| Connect colors to make patterns. | Move and rotate shapes to fill rows. |
+FamilyHome can open as an app or become the default home screen. The original launcher stays installed. You can [switch back to Meta Home](docs/INSTALL.md#restore-the-meta-home-screen).
 
-| Match | Drawing |
-| --- | --- |
-| ![A card turned over in Privacy Friendly Memo Game](screenshots/match.png) | ![A sample house and rainbow in the drawing studio](screenshots/drawing.png) |
-| Turn over cards to find matching pairs. | Choose colors and brushes. Save pictures for each child. |
+## Contribute
 
-Games use separately installed APKs with their own licenses.
-These captures show the Portal adaptations of Tessel, Block Drop, and Privacy Friendly Memo Game.
-The library also has an entry for Kart.
-See the [game guide](android/GAMES.md) and [third-party notices](THIRD_PARTY.md).
+Development time is limited. We’d especially welcome a maintainer interested in packaging an offline edition that families could install without configuring a service.
 
-## Weather and daily routines
+[Open an issue](https://github.com/MarcoPoloResearchLab/FamilyHome/issues) to describe how your family would use it or what you’d like to maintain. For bugs, include the Portal model, Android version, app version and steps to reproduce. Use sample family data in reports and screenshots.
 
-The home screen combines timers, the next calendar event, and the weather widget.
-Weather includes the temperature, expected rain, and clothing suggestions.
-Enter a ZIP code or city in Settings to show the widget.
-
-Each child has a turn and a profile with separate drawings and timer settings.
-[See the profile selector](screenshots/profiles.png).
-
-## What works today
-
-| Feature | Connection |
-| --- | --- |
-| Child profiles, local drawings, brush choices, and timers | Works on the device without a service connection. |
-| Piano and guitar | Generates sound on the device without a service connection. |
-| Game library | Opens separately installed games. Each game has its own network requirements. |
-| Next calendar event | Requires the companion service and a configured ICS feed. |
-| Weather | Requires the companion service and a configured ZIP code or city. |
-| Ask by text or recorded voice | Requires the companion service and its LLM Proxy connection. |
-| Drawing share links | Requires the companion service. Recipients can open a link in a browser. |
-
-The game library contains entries for Kart, Blocks, Tiles, and Match.
-Game installation is separate from FamilyHome installation.
-The [game guide](android/GAMES.md) records the reviewed builds.
-
-## Current status
-
-FamilyHome is a developer preview for first-generation Meta Portal hardware with Android 9 (API 28).
-The [setup guide](docs/INSTALL.md) describes the current build and ADB installation process.
-The images above show an emulator build. They do not establish hardware acceptance for that build.
-
-The current service uses one shared installation credential.
-Parent sign-in, individual device credentials, and family isolation are planned in **P002**.
-The first hosted pilot will serve invited households after that work passes acceptance.
-See the [multi-family design](docs/MULTI-FAMILY.md) for the technical scope.
-
-Child profiles currently organize local data. Profile selection and Settings have no parent authentication.
-LLM credentials stay on the service host. The APK contains the FamilyHome installation credential.
-A drawing share link grants access to its image to anyone who has the link.
-
-## Keep the choice of home screen
-
-FamilyHome uses Android's home-app selection.
-The original Meta launcher remains installed.
-The [setup guide](docs/INSTALL.md#restore-the-meta-home-screen) includes the command to restore it.
-
-## Build and contribute
-
-The Android app uses native Java. The companion service uses Go.
-The [development guide](docs/DEVELOPMENT.md) contains build requirements, checks, and service operations.
-The [Android guide](android/README.md) and [service guide](service/README.md) describe each component.
-
-For a bug report, include the Portal model, Android version, FamilyHome version, and steps to reproduce the problem.
-Use sample data in screenshots and logs.
+Start with the [development guide](docs/DEVELOPMENT.md), [Android app](android/README.md) and [Go service](service/README.md). Review the [contributor terms](CONTRIBUTOR_LICENSE.md) before submitting changes.
 
 ## License
 
-FamilyHome's original application code uses the [MIT License](LICENSE).
-Third-party code, icons, and game adaptations retain their own licenses.
-See [third-party notices](THIRD_PARTY.md).
+Marco Polo Research Lab LLC licenses original FamilyHome code and documentation under the [MIT License](LICENSE). [Third-party components and games](THIRD_PARTY.md) retain their own licenses.

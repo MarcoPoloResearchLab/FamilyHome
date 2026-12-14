@@ -1,97 +1,45 @@
 # FamilyHome screenshots
 
-These images show FamilyHome and its separately installed game adaptations with sample data.
-The app rendered the sample drawing from a local drawing document.
-The screenshots have no added controls or image edits.
-
-## Capture details
-
-| Field | Value |
-| --- | --- |
-| Capture date | 2026-09-04 |
-| Games capture date | 2026-09-07 |
-| App version | 0.13.0, version code 19 |
-| Runtime | Dedicated Android emulator, API 37 |
-| Screen | 1280 × 800, landscape, density 160 |
-| Source | Working-directory snapshot with Music, Guitar, and the combined toolbar |
-| Profiles | Sam and Alex, both sample profiles |
-| Drawing | Sample house, sun, rainbow, and flowers |
-| Weather | Example report for Demo town, loaded into the local cache |
-| Other connected features | Unconfigured, with a reserved invalid service address |
-| Installed games | Kart, Blocks, Tiles, and Match |
-
-The preview APK uses development configuration and a temporary test signing key.
-The screenshot set does not contain production credentials, real family names, calendar events, or household locations.
-The weather values are sample data, not a live forecast.
-The app renders its normal weather card, including its provider label and clothing suggestions.
-
-The target Portal runs Android 9 (API 28).
-These emulator captures demonstrate the interface. They do not prove physical Portal behavior or audio quality.
-The source snapshot predates any later concurrent application edits.
-The [capture manifest](capture-manifest.json) records the source and asset hashes.
+[Back to FamilyHome](../README.md) · [Build and install](../docs/INSTALL.md)
 
 ## Home
 
-![Home screen with Sam's profile, timer choices, and example weather](home.png)
+![Home with reading and toothbrushing timers, example forecast and activity buttons](home.png)
 
 ## Drawing
 
-![Sample house and rainbow in the drawing studio](drawing.png)
+![A saved house and rainbow in the drawing studio](drawing.png)
+
+## Photo Booth
+
+![A virtual room in the Photo Booth preview with four photos selected](photo-booth.png)
 
 ## Music
 
-![Piano and Guitar choices](music.png)
+![Piano and guitar choices](music.png)
 
-## Piano
-
-![Two octaves of piano keys](piano.png)
-
-## Guitar
-
-![Guitar with the C chord selected](guitar.png)
-
-## Games
-
-![Game library with Kart, Blocks, Tiles, and Match](games.png)
-
-The Games image was updated on 2026-09-07 from the four-game catalog.
-This image uses a clean emulator with no game APKs installed.
-The other images retain their original capture details.
-
-## Tiles
-
-![A triangular tile puzzle in Tessel](tiles.png)
-
-## Blocks
-
-![Falling shapes in Block Drop](blocks.png)
-
-## Match
-
-![A card turned over in Privacy Friendly Memo Game](match.png)
-
-The games retain their [third-party licenses](../THIRD_PARTY.md).
+| Piano | Guitar |
+| --- | --- |
+| ![Two octaves of labeled keys](piano.png) | ![The C chord with finger positions and a strumming area](guitar.png) |
 
 ## Profiles
 
-![Profile selection with Sam and Alex](profiles.png)
+![Two sample profiles with Sam selected](profiles.png)
 
-## Refresh procedure
+## Games
 
-1. Build the selected source with development configuration and a dedicated test signing key.
-2. Install the APK on a dedicated emulator with the declared screen dimensions.
-3. Create sample profiles and a sample drawing.
-4. Configure example weather in the local cache with the current timestamp.
-5. Install the selected game APKs.
-6. Open each screen and wait for its controls to finish drawing.
-7. Capture each screen with ADB:
+![Kart, Blocks, Tiles and Match before installation](games.png)
 
-   ```sh
-   adb -s <preview-emulator> exec-out screencap -p > screenshots/home.png
-   ```
+Install each game separately. These earlier captures show three [Portal adaptations](../android/GAMES.md) with their own [licenses](../THIRD_PARTY.md).
 
-8. Review every image for clipped controls, readable labels, and sample data.
-9. Update the capture manifest and version statements.
+| Blocks | Tiles | Match |
+| --- | --- | --- |
+| ![Falling shapes](blocks.png) | ![Triangle puzzle](tiles.png) | ![Card matching game](match.png) |
 
-Use the accepted release build for the public launch images.
-Record physical-device acceptance separately.
+## Capture details
+
+On December 14, 2026, we captured FamilyHome 26.908.221450 (version code 20) on an Android API 36 emulator at 1280 × 800 and 160 dpi. The target Portal runs Android 9 (API 28). The separate Blocks, Tiles and Match screenshots date from September 7, 2026, on API 37.
+
+The development build used a temporary signing key, a test credential and an invalid service address. Sam and Alex are sample profiles. The app rendered a sample drawing and a cached example forecast. Photo Booth shows the emulator’s virtual room. The [capture manifest](capture-manifest.json) identifies the source, build and images.
+
+To refresh the gallery, use a dedicated emulator and sample data. Open each activity, dismiss system prompts and capture the full screen with `adb -s <emulator> exec-out screencap -p > screenshots/<name>.png`. Review the images and update the manifest and version details together.
