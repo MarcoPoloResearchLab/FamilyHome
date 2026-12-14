@@ -1,75 +1,33 @@
-# Announcement drafts
+# FamilyHome announcement drafts
 
-Status: Drafts for later review. No post or submission is authorized by this document.
-Complete the launch gate in the [launch plan](README.md) before publication.
-Refresh all feature and installation claims against the accepted release.
+For review only. Follow the [publication checklist](README.md) before using any draft.
 
-## Portal community introduction
+## r/FacebookPortal
 
-Title: FamilyHome: drawing, music, and timers for a first-generation Meta Portal
+**I turned my first-generation Portal into a drawing pad, a piano and a photo booth for kids**
 
-Body:
+I built FamilyHome at Marco Polo Research Lab to give an old Portal a second life. One kid can start a drawing, switch to the guitar and strum a few chords, then come back to the picture later. Each child gets a separate sketchbook and photo album.
 
-I work on FamilyHome at Marco Polo Research Lab.
-It gives a first-generation Meta Portal a home screen for family activities.
+Photo Booth has a three-second countdown and can take a strip of four pictures. Drawing, music, photos and timers work offline. You can keep the original launcher installed.
 
-Children can draw, play a piano or guitar, use timers, and switch between their profiles.
-Those activities run on the device.
-The game library opens separately installed games.
-Calendar events, weather, Ask, and drawing share links use a companion service.
+[See the screenshots and MIT-licensed source](https://github.com/MarcoPoloResearchLab/FamilyHome). The screenshots use sample data on an Android emulator. This is a developer preview for the first-generation touchscreen Portal running Android 9. Setup takes a source build, service configuration and ADB. There’s no downloadable APK or public hosted service.
 
-The original Meta launcher remains installed, and the setup guide includes the command to restore it.
-FamilyHome's own application code uses MIT. Third-party components retain their own licenses.
+Would you use an offline version on your Portal? Which model do you have, and what would your family use most?
 
-The repository contains screenshots, a short demo, and the current setup requirements:
-[FamilyHome](https://github.com/MarcoPoloResearchLab/FamilyHome).
+I have limited time for ongoing development. If you’d like to take on packaging or maintaining an offline edition, I’d love to hear from you.
 
-I would value feedback on the home screen and the activities that would make an old Portal useful in your household.
+## Meta developer forum · What I’m Building
 
-Attachment: The accepted release's home screenshot or short demo.
+**Building a shared sketchbook and music station on a first-generation Meta Portal**
 
-## Reply to a relevant request
+I built FamilyHome at Marco Polo Research Lab around a question. What could two kids do with one shared touchscreen if each could pick up where they left off?
 
-I work on [FamilyHome](https://github.com/MarcoPoloResearchLab/FamilyHome), a family activity app for first-generation Meta Portal devices.
-It has local drawing, piano, guitar, timers, and child profiles.
-The README shows the interface and explains the current setup requirements.
-The original Meta home screen remains available through Android's home-app selection.
+The Android home app keeps drawings, photo albums and timer settings separate by profile. A child can tap a chord and swipe across six strings, or use a countdown to take a four-picture photo strip. The instruments generate sound locally. Photo Booth uses OpenCV and YuNet on the device.
 
-Use this reply only where the discussion asks for these functions.
-Confirm the exact device model and the discussion rules before submission.
+[Source, screenshots and setup](https://github.com/MarcoPoloResearchLab/FamilyHome). This MIT-licensed developer preview targets Android 9 on the first-generation Portal. It requires a source build, service configuration and ADB. The optional connected features use a Go service. There’s no prebuilt APK or public hosted service.
 
-## Short MPR announcement
+I’m looking for a developer interested in owning an offline build and its releases. If that sounds interesting, which part would you like to take on?
 
-FamilyHome gives an old Meta Portal a place in family life: drawing, music, timers, and a turn for each child.
+## Short project update
 
-The project includes a native Android home screen and a Go companion service.
-The README has screenshots, a short demo, and setup details.
-
-[Explore FamilyHome](https://github.com/MarcoPoloResearchLab/FamilyHome).
-
-## Immortal submission preparation
-
-| Field | Draft value |
-| --- | --- |
-| Name | FamilyHome |
-| Package | `com.mprlab.portal` |
-| Author | Marco Polo Research Lab |
-| Description | A family home screen for Meta Portal, with drawing, music, timers, and child profiles. |
-| Source | `url` |
-| Minimum SDK | `28` |
-| Device type | `touch` |
-| Homepage | `https://github.com/MarcoPoloResearchLab/FamilyHome` |
-| APK URL | Supply the verified public release URL after release acceptance. |
-| Version code | Read the accepted APK manifest. |
-
-The source build currently uses version `26.908.221450` and version code `20`.
-Those values identify the captured development build, not a future release.
-
-Long description draft:
-
-FamilyHome turns a first-generation Meta Portal into a family activity station.
-It provides child profiles, a drawing studio, piano, guitar, timers, and a library for separately installed games.
-Connected features use the FamilyHome companion service.
-The setup guide describes the supported device and the installation requirements.
-
-Submission reference: [Immortal Store](https://github.com/starbrightlab/immortal/blob/main/SUBMISSIONS.md).
+An old Meta Portal can be a sketchbook, a guitar and a photo booth. We built [FamilyHome](https://github.com/MarcoPoloResearchLab/FamilyHome) at Marco Polo Research Lab for first-generation Portals. It’s an MIT-licensed developer preview you build from source. We’d like to hear from families interested in an offline edition and developers interested in maintaining it.
