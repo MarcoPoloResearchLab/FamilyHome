@@ -1,0 +1,13 @@
+{
+  "name": "FamilyHome",
+  "description": "Turn a first-generation Meta Portal into a sketchbook, piano, guitar and photo booth for kids. Build from source.",
+  "package": "com.mprlab.portal",
+  "category": "home",
+  "minSdk": 28,
+  "screenshots": [
+    "screenshots/home.png",
+    "screenshots/drawing.png",
+    "screenshots/music.png",
+    "screenshots/photo-booth.png"
+  ]
+}
