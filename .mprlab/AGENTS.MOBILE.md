@@ -126,7 +126,7 @@ Apply this section to modal editors in every interface style.
 ## Testing And Validation
 
 - Apply the test pyramid in `.mprlab/POLICY.md`.
-- Select a one-off integration check through the relevant mobile entry point, backend client, or app-flow harness when the task needs platform or component evidence.
+- Write the required integration tests through the relevant mobile entry point, backend client, or app-flow harness.
 - Use `.mprlab/POLICY.md` for validation.
 - During the change, run the smallest mobile target that validates the changed contract.
 - Select boundary evidence for auth, deep links, purchases, secure storage, notification permissions, or API contract parsing when the changed behavior depends on the real platform or protocol.
