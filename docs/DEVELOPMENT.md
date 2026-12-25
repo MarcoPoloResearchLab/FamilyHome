@@ -24,7 +24,12 @@ make ci
 ```
 
 `make ci` runs the Go tests, service build, and Android APK contract test.
+`make test` runs the Go tests and the Android APK contract test.
 The APK contract test supplies development configuration.
+
+GitHub Actions runs `make test` for every pull request and every push to `master`.
+The [unit test workflow](../.github/workflows/unit-tests.yml) does not replace the final `make ci` gate.
+The [Android upgrade workflow](../.github/workflows/android-upgrade.yml) runs `make test-android-upgrade` on an emulator for the same events.
 
 For upgrade acceptance, select a dedicated emulator:
 
@@ -60,8 +65,11 @@ The manifest defines the container, retained drawing data, service routing, and 
 
    ```dotenv
    FAMILYHOME_DEVICE_TOKEN=<64-character installation token>
-   LLM_PROXY_SECRET=<LLM Proxy key>
+   LLM_PROXY_TENANT_KEY=<LLM Proxy key>
+   DEPLOY_SUDO_PASSWORD_TUTOSH=<host sudo password>
    ```
+
+   The manifest uses `LLM_PROXY_TENANT_KEY` to supply `LLM_PROXY_SECRET` to the service.
 
 2. Confirm that `familyhome-api.mprlab.com` resolves to the MPR gateway.
 3. After deployment approval, run the production lifecycle from the repository root:

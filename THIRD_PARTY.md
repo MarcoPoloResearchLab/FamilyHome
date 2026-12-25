@@ -8,6 +8,7 @@ The root license does not replace those notices.
 | --- | --- |
 | Phosphor Icons | [MIT notice](android/app/src/main/res/raw/phosphor_license.txt) |
 | Fredoka | [SIL Open Font License 1.1](android/app/src/main/res/raw/fredoka_license.txt) |
+| Photo Booth dependencies | [OpenCV, YuNet, Kotlin and JetBrains annotations](android/third_party/README.md) |
 | Block Drop adaptation | [Upstream MIT notice](games/blocks-portal/UPSTREAM-LICENSE) |
 | Tessel adaptation | [Upstream GPL-3.0 text](games/tiles-portal/UPSTREAM-LICENSE) |
 | Privacy Friendly Memo Game adaptation | [Upstream GPL-3.0 text](games/match-portal/UPSTREAM-LICENSE) and [build details](games/match-portal/README.md) |

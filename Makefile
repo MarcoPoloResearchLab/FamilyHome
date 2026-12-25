@@ -1,3 +1,4 @@
+FWD_EXECUTABLE ?= fwd
 .PHONY: build-match test-match-toolbar test-android-toolbar
 .PHONY: ci test test-service build-service build-android test-android test-android-contract test-android-upgrade test-android-weather test-android-piano release publish deploy
 
@@ -38,14 +39,7 @@ test-android-piano:
 
 release publish deploy:
 	@application_root="$$(git rev-parse --show-toplevel)"; \
-	gateway_root="$$(dirname "$${application_root}")/mprlab-gateway"; \
-	if [ ! -d "$${gateway_root}" ]; then \
-		printf "required sibling gateway is missing: %s; clone mprlab-gateway at exactly %s\n" \
-			"$${gateway_root}" "$${gateway_root}" >&2; \
-		exit 2; \
-	fi; \
-	$(MAKE) --no-print-directory -C "$${gateway_root}" "app-$@" \
-		MPRLAB_APP_ROOT="$${application_root}"
+	"$(FWD_EXECUTABLE)" "$@" --app-root "$${application_root}"
 
 test-android-toolbar:
 	cd android && bash ./tests/toolbar.sh
@@ -114,3 +108,7 @@ test-kart-skin:
 .PHONY: build-kart
 build-kart:
 	PYTHONDONTWRITEBYTECODE=1 uv run --with pillow==11.3.0 --with fonttools==4.59.0 python games/engine-style/build.py kart
+
+.PHONY: test-lifecycle-entrypoints
+test-lifecycle-entrypoints:
+	cd service && go test . -run '^TestInstalledGatewayLifecycleEntrypoints$$' -count=1
