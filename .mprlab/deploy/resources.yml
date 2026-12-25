@@ -164,7 +164,7 @@ mprlab_resources:
                           path_prefix: /
                           upstream: familyhome.http
                       hostname: familyhome-api.mprlab.com
-                      id: public-api
+                      id: familyhome-public-api
                       listener: https
                       tls:
                         mode: automatic
