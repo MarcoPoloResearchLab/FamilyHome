@@ -37,6 +37,10 @@ test-android-ask:
 test-android-piano:
 	cd android && bash ./tests/piano-audio.sh
 
+.PHONY: validate
+validate:
+	@"$(FWD_EXECUTABLE)" app-validate --app-root "$(CURDIR)" </dev/null
+
 release publish deploy:
 	@application_root="$$(git rev-parse --show-toplevel)"; \
 	"$(FWD_EXECUTABLE)" "$@" --app-root "$${application_root}"
